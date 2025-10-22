@@ -1,0 +1,22 @@
+version: '3.8'
+services:
+  module_a:
+    build: ./backend/module_a
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./backend/module_a/data:/app/data
+      - ./backend/module_a/models:/app/models
+  module_b:
+    build: ./backend/module_b
+    ports:
+      - "5001:5001"
+    volumes:
+      - ./backend/module_b/data:/app/data
+  frontend:
+    build: ./frontend
+    ports:
+      - "3000:3000"
+    depends_on:
+      - module_a
+      - module_b
